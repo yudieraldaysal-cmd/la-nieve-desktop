@@ -1,0 +1,51 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFrameworks>net8.0;net8.0-android</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>LaNieve.Avalonia</RootNamespace>
+    <SupportedOSPlatformVersion Condition="'$(TargetPlatformIdentifier)' == 'android'">21.0</SupportedOSPlatformVersion>
+    <ApplicationId Condition="'$(TargetPlatformIdentifier)' == 'android'">com.lanieve.admin</ApplicationId>
+    <ApplicationVersion Condition="'$(TargetPlatformIdentifier)' == 'android'">1</ApplicationVersion>
+    <ApplicationDisplayVersion Condition="'$(TargetPlatformIdentifier)' == 'android'">1.0.0</ApplicationDisplayVersion>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetPlatformIdentifier)' != 'android'">
+    <Compile Remove="Platforms\Android\**\*.cs" />
+    <None Include="Platforms\Android\**\*" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetPlatformIdentifier)' == 'android'">
+    <Compile Remove="Program.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetPlatformIdentifier)' == 'android'">
+    <AndroidManifest Include="Platforms\Android\AndroidManifest.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.0.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.0.4" Condition="'$(TargetPlatformIdentifier)' != 'android'" />
+    <PackageReference Include="Avalonia.Android" Version="12.0.4" Condition="'$(TargetPlatformIdentifier)' == 'android'" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.4" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.0.4" />
+    <PackageReference Include="Avalonia.Diagnostics" Version="12.0.4">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LaNieve.Core\LaNieve.Core.csproj" />
+    <ProjectReference Include="..\LaNieve.Infrastructure\LaNieve.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

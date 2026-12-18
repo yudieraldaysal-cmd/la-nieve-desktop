@@ -1,0 +1,60 @@
+<UserControl x:Class="LaNieve.App.Controls.CalculatorControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="True"
+             PreviewKeyDown="Calculator_PreviewKeyDown">
+    <Border Background="White"
+            CornerRadius="8"
+            Padding="10"
+            BorderBrush="#BBDEFB"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="Calculadora"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource LaNieveDarkBrush}"
+                       Margin="0,0,0,8" />
+            <TextBox x:Name="DisplayBox"
+                     Grid.Row="1"
+                     FontSize="22"
+                     FontWeight="SemiBold"
+                     IsReadOnly="True"
+                     TextAlignment="Right"
+                     Padding="8,6"
+                     Margin="0,0,0,8"
+                     Text="0" />
+            <UniformGrid Grid.Row="2" Rows="1" Columns="4" Margin="0,0,0,4">
+                <Button Content="7" Style="{StaticResource CalcButtonStyle}" Click="Digit_Click" />
+                <Button Content="8" Style="{StaticResource CalcButtonStyle}" Click="Digit_Click" />
+                <Button Content="9" Style="{StaticResource CalcButtonStyle}" Click="Digit_Click" />
+                <Button Content="÷" Style="{StaticResource CalcButtonStyle}" Click="Operator_Click" />
+            </UniformGrid>
+            <UniformGrid Grid.Row="3" Rows="1" Columns="4" Margin="0,0,0,4">
+                <Button Content="4" Style="{StaticResource CalcButtonStyle}" Click="Digit_Click" />
+                <Button Content="5" Style="{StaticResource CalcButtonStyle}" Click="Digit_Click" />
+                <Button Content="6" Style="{StaticResource CalcButtonStyle}" Click="Digit_Click" />
+                <Button Content="×" Style="{StaticResource CalcButtonStyle}" Click="Operator_Click" />
+            </UniformGrid>
+            <UniformGrid Grid.Row="4" Rows="1" Columns="4" Margin="0,0,0,4">
+                <Button Content="1" Style="{StaticResource CalcButtonStyle}" Click="Digit_Click" />
+                <Button Content="2" Style="{StaticResource CalcButtonStyle}" Click="Digit_Click" />
+                <Button Content="3" Style="{StaticResource CalcButtonStyle}" Click="Digit_Click" />
+                <Button Content="-" Style="{StaticResource CalcButtonStyle}" Click="Operator_Click" />
+            </UniformGrid>
+            <UniformGrid Grid.Row="5" Rows="1" Columns="4">
+                <Button Content="C" Style="{StaticResource CalcButtonStyle}" Click="Clear_Click" />
+                <Button Content="0" Style="{StaticResource CalcButtonStyle}" Click="Digit_Click" />
+                <Button Content="=" Style="{StaticResource CalcPrimaryButtonStyle}" Click="Equals_Click" />
+                <Button Content="+" Style="{StaticResource CalcButtonStyle}" Click="Operator_Click" />
+            </UniformGrid>
+        </Grid>
+    </Border>
+</UserControl>

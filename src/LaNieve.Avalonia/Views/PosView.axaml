@@ -1,0 +1,174 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:LaNieve.Avalonia.Controls"
+             x:Class="LaNieve.Avalonia.Views.PosView">
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <TextBlock Grid.Row="0"
+                   Text="Punto de cuadre"
+                   Classes="sectionTitle" />
+
+        <Border Grid.Row="1"
+                Classes="card"
+                Margin="0,0,0,12">
+            <Grid ColumnDefinitions="*,*">
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="{Binding SummaryDateText}"
+                               FontSize="14"
+                               Foreground="#546E7A"
+                               Margin="0,0,0,8" />
+                    <TextBlock FontSize="16">
+                        <Run Text="Ventas hoy: " FontWeight="SemiBold" />
+                        <Run Text="{Binding DailyRevenue, StringFormat='${0:N0}'}" />
+                    </TextBlock>
+                    <TextBlock FontSize="16" Margin="0,4,0,0">
+                        <Run Text="Ganancia hoy: " FontWeight="SemiBold" />
+                        <Run Text="{Binding DailyProfit, StringFormat='${0:N0}'}" Foreground="#2E7D32" />
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock FontSize="16">
+                        <Run Text="Ventas del mes: " FontWeight="SemiBold" />
+                        <Run Text="{Binding MonthlyRevenue, StringFormat='${0:N0}'}" />
+                    </TextBlock>
+                    <TextBlock FontSize="16" Margin="0,4,0,0">
+                        <Run Text="Ganancia del mes: " FontWeight="SemiBold" />
+                        <Run Text="{Binding MonthlyProfit, StringFormat='${0:N0}'}" Foreground="#1565C0" />
+                    </TextBlock>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,12,280">
+            <Border Grid.Column="0" Classes="card">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10" Spacing="8">
+                        <TextBox Width="220"
+                                 FontSize="16"
+                                 Padding="8,6"
+                                 Watermark="Buscar producto..."
+                                 Text="{Binding SearchText}" />
+                        <Button Content="Buscar"
+                                Classes="secondaryButton"
+                                Command="{Binding LoadClosureCommand}" />
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding ClosureItems}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="False"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              SelectionMode="Single"
+                              HeadersVisibility="Column"
+                              RowHeaderWidth="0"
+                              FontSize="14">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Producto"
+                                                Binding="{Binding ProductName}"
+                                                IsReadOnly="True"
+                                                Width="*" />
+                            <DataGridTextColumn Header="Inicial"
+                                                Binding="{Binding InitialStock}"
+                                                IsReadOnly="True"
+                                                Width="70" />
+                            <DataGridTextColumn Header="Sobra"
+                                                Binding="{Binding SurplusStock}"
+                                                Width="80" />
+                            <DataGridTextColumn Header="Vendido"
+                                                Binding="{Binding Sold}"
+                                                IsReadOnly="True"
+                                                Width="70" />
+                            <DataGridTextColumn Header="Ingreso"
+                                                Binding="{Binding Revenue, StringFormat='${0:N0}'}"
+                                                IsReadOnly="True"
+                                                Width="100" />
+                            <DataGridTextColumn Header="Costo"
+                                                Binding="{Binding Cost, StringFormat='${0:N0}'}"
+                                                IsReadOnly="True"
+                                                Width="90" />
+                            <DataGridTextColumn Header="Ganancia"
+                                                Binding="{Binding Profit, StringFormat='${0:N0}'}"
+                                                IsReadOnly="True"
+                                                Width="100" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <StackPanel Grid.Column="2">
+                <Border Background="White"
+                        CornerRadius="8"
+                        Padding="10"
+                        BorderBrush="#BBDEFB"
+                        BorderThickness="1"
+                        Margin="0,0,0,8">
+                    <StackPanel>
+                        <TextBlock Text="Tipo de venta"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource LaNieveDarkBrush}"
+                                   Margin="0,0,0,8" />
+                        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                            <TextBlock Grid.Row="0" Grid.Column="0"
+                                       Text="Efectivo:"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,8,6" />
+                            <TextBox Grid.Row="0" Grid.Column="1"
+                                     FontSize="16"
+                                     Padding="6"
+                                     Margin="0,0,0,6"
+                                     Text="{Binding CashAmount}" />
+                            <TextBlock Grid.Row="1" Grid.Column="0"
+                                       Text="Digital:"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,8,0" />
+                            <TextBox Grid.Row="1" Grid.Column="1"
+                                     FontSize="16"
+                                     Padding="6"
+                                     Text="{Binding DigitalAmount}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <ctrl:CalculatorControl />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="3"
+                Background="#E3F2FD"
+                CornerRadius="10"
+                Padding="20"
+                Margin="0,16,0,0">
+            <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto">
+                <StackPanel Grid.Column="0" Margin="0,0,24,0">
+                    <TextBlock Text="Ingreso" FontSize="13" Foreground="#546E7A" />
+                    <TextBlock FontSize="22" FontWeight="Bold" Foreground="{StaticResource LaNieveDarkBrush}"
+                               Text="{Binding CartTotal, StringFormat='${0:N0}'}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="0,0,24,0">
+                    <TextBlock Text="Costo" FontSize="13" Foreground="#546E7A" />
+                    <TextBlock FontSize="22" FontWeight="Bold" Foreground="#E65100"
+                               Text="{Binding TotalCost, StringFormat='${0:N0}'}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Margin="0,0,24,0">
+                    <TextBlock Text="Ganancia" FontSize="13" Foreground="#546E7A" />
+                    <TextBlock FontSize="22" FontWeight="Bold" Foreground="#2E7D32"
+                               Text="{Binding TotalProfit, StringFormat='${0:N0}'}" />
+                </StackPanel>
+                <TextBlock Grid.Column="3"
+                           Text="{Binding StatusMessage}"
+                           FontSize="16"
+                           Foreground="#D32F2F"
+                           VerticalAlignment="Center"
+                           Margin="0,0,12,0"
+                           TextWrapping="Wrap" />
+                <StackPanel Grid.Column="4" Orientation="Horizontal">
+                    <Button Content="Registrar cierre"
+                            Classes="primaryButton"
+                            FontSize="18"
+                            Padding="24,12"
+                            Command="{Binding RegisterClosureCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

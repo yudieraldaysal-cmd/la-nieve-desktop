@@ -1,0 +1,64 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LaNieve.Avalonia.Views.MainWindow"
+        Title="La Nieve - Administración"
+        Height="800" Width="1280"
+        MinHeight="650" MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource LaNieveBackgroundBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Background="{StaticResource LaNieveSidebarBrush}"
+                BorderBrush="#BBDEFB"
+                BorderThickness="0,0,1,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="16,24,16,20" HorizontalAlignment="Center">
+                    <Border Width="64" Height="64"
+                            CornerRadius="32"
+                            Background="#BBDEFB"
+                            Margin="0,0,0,8">
+                        <Panel />
+                    </Border>
+                    <TextBlock Text="La Nieve"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource LaNieveDarkBrush}"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Text="Administración de ventas"
+                               FontSize="13"
+                               Foreground="#546E7A"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Top">
+                    <Button Content="Productos"
+                            Classes="navButton"
+                            Command="{Binding NavigateToProductsCommand}" />
+                    <Button Content="Inventario"
+                            Classes="navButton"
+                            Command="{Binding NavigateToInventoryCommand}" />
+                    <Button Content="Ventas (POS)"
+                            Classes="navButton"
+                            Command="{Binding NavigateToPosCommand}" />
+                </StackPanel>
+
+                <TextBlock DockPanel.Dock="Bottom"
+                           Margin="16"
+                           FontSize="13"
+                           Foreground="#78909C"
+                           Text="{Binding CurrentSection, StringFormat='Sección: {0}'}"
+                           TextWrapping="Wrap" />
+            </DockPanel>
+        </Border>
+
+        <ContentControl Grid.Column="1"
+                        Margin="20"
+                        Content="{Binding CurrentView}" />
+    </Grid>
+</Window>

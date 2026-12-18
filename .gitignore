@@ -1,0 +1,39 @@
+# .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Python / Buildozer / Android build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.buildozer/
+*.apk
+*.aab
+*.keystore
+*.jks
+.gradle/
+local.properties
+
+# Offline dependency caches (descargar con los scripts / restore)
+packages-local/
+agp-m2/
+agp-m2.tar.gz
+*.nupkg
+
+# Temporary / local debug scripts
+tmp/
+
+# Logs y bases de datos locales
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db

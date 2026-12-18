@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LaNieve.Avalonia.Views.ConfirmDialogWindow"
+        Title="{Binding Title}"
+        Height="200" Width="420"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False"
+        Background="#F5FAFF">
+    <Grid Margin="24" RowDefinitions="*,Auto">
+        <TextBlock Grid.Row="0"
+                   Text="{Binding Message}"
+                   TextWrapping="Wrap"
+                   FontSize="15"
+                   VerticalAlignment="Center"
+                   Foreground="#37474F" />
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="8">
+            <Button x:Name="CancelButton"
+                    Content="Cancelar"
+                    Padding="18,10"
+                    FontSize="15"
+                    Background="#ECEFF1"
+                    BorderThickness="0"
+                    IsVisible="{Binding IsConfirm}"
+                    Click="OnCancel" />
+            <Button Content="Aceptar"
+                    Padding="18,10"
+                    FontSize="15"
+                    FontWeight="SemiBold"
+                    Background="#4FC3F7"
+                    BorderThickness="0"
+                    Click="OnOk" />
+        </StackPanel>
+    </Grid>
+</Window>

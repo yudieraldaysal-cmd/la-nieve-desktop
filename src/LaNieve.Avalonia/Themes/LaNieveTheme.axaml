@@ -1,0 +1,85 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="LaNievePrimaryBrush" Color="#4FC3F7" />
+    <SolidColorBrush x:Key="LaNieveDarkBrush" Color="#0288D1" />
+    <SolidColorBrush x:Key="LaNieveBackgroundBrush" Color="#F5FAFF" />
+    <SolidColorBrush x:Key="LaNieveSidebarBrush" Color="#E3F2FD" />
+    <SolidColorBrush x:Key="LaNieveLowStockBrush" Color="#FFCDD2" />
+    <SolidColorBrush x:Key="LaNieveLowStockTextBrush" Color="#C62828" />
+    <SolidColorBrush x:Key="LaNieveCardBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="LaNievePositiveBrush" Color="#2E7D32" />
+    <SolidColorBrush x:Key="LaNieveMonthBrush" Color="#1565C0" />
+
+    <Style Selector="TextBlock.sectionTitle">
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource LaNieveDarkBrush}" />
+        <Setter Property="Margin" Value="0,0,0,16" />
+    </Style>
+
+    <Style Selector="Button.navButton">
+        <Setter Property="Margin" Value="8,6" />
+        <Setter Property="Padding" Value="18,14" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.navButton:pointerover">
+        <Setter Property="Background" Value="#BBDEFB" />
+    </Style>
+
+    <Style Selector="Button.primaryButton">
+        <Setter Property="Padding" Value="18,10" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Background" Value="{StaticResource LaNievePrimaryBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="Button.secondaryButton">
+        <Setter Property="Padding" Value="18,10" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Background" Value="#ECEFF1" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{StaticResource LaNieveCardBrush}" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="BorderBrush" Value="#BBDEFB" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BoxShadow" Value="0 2 8 0 #26000000" />
+    </Style>
+
+    <Style Selector="Button.calcButton">
+        <Setter Property="Margin" Value="2" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Background" Value="#E3F2FD" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <Style Selector="Button.calcPrimaryButton">
+        <Setter Property="Margin" Value="2" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Background" Value="{StaticResource LaNievePrimaryBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <Style Selector="DataGrid.lanieveDataGrid">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="RowHeight" Value="40" />
+        <Setter Property="ColumnHeaderHeight" Value="38" />
+        <Setter Property="GridLinesVisibility" Value="Horizontal" />
+        <Setter Property="HeadersVisibility" Value="Column" />
+    </Style>
+</ResourceDictionary>

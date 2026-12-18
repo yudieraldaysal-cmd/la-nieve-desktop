@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LaNieve.Avalonia.Controls.CalculatorControl"
+             Focusable="True">
+    <Border Background="White"
+            CornerRadius="8"
+            Padding="10"
+            BorderBrush="#BBDEFB"
+            BorderThickness="1">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+            <TextBlock Text="Calculadora"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource LaNieveDarkBrush}"
+                       Margin="0,0,0,8" />
+            <TextBox x:Name="DisplayBox"
+                     Grid.Row="1"
+                     FontSize="22"
+                     FontWeight="SemiBold"
+                     IsReadOnly="True"
+                     TextAlignment="Right"
+                     Padding="8,6"
+                     Margin="0,0,0,8"
+                     Text="0" />
+            <Grid Grid.Row="2" Margin="0,0,0,4" ColumnDefinitions="*,*,*,*">
+                <Button Content="7" Classes="calcButton" Grid.Column="0" Click="Digit_Click" />
+                <Button Content="8" Classes="calcButton" Grid.Column="1" Click="Digit_Click" />
+                <Button Content="9" Classes="calcButton" Grid.Column="2" Click="Digit_Click" />
+                <Button Content="÷" Classes="calcButton" Grid.Column="3" Click="Operator_Click" />
+            </Grid>
+            <Grid Grid.Row="3" Margin="0,0,0,4" ColumnDefinitions="*,*,*,*">
+                <Button Content="4" Classes="calcButton" Grid.Column="0" Click="Digit_Click" />
+                <Button Content="5" Classes="calcButton" Grid.Column="1" Click="Digit_Click" />
+                <Button Content="6" Classes="calcButton" Grid.Column="2" Click="Digit_Click" />
+                <Button Content="×" Classes="calcButton" Grid.Column="3" Click="Operator_Click" />
+            </Grid>
+            <Grid Grid.Row="4" Margin="0,0,0,4" ColumnDefinitions="*,*,*,*">
+                <Button Content="1" Classes="calcButton" Grid.Column="0" Click="Digit_Click" />
+                <Button Content="2" Classes="calcButton" Grid.Column="1" Click="Digit_Click" />
+                <Button Content="3" Classes="calcButton" Grid.Column="2" Click="Digit_Click" />
+                <Button Content="-" Classes="calcButton" Grid.Column="3" Click="Operator_Click" />
+            </Grid>
+            <Grid Grid.Row="5" ColumnDefinitions="*,*,*,*">
+                <Button Content="C" Classes="calcButton" Grid.Column="0" Click="Clear_Click" />
+                <Button Content="0" Classes="calcButton" Grid.Column="1" Click="Digit_Click" />
+                <Button Content="=" Classes="calcPrimaryButton" Grid.Column="2" Click="Equals_Click" />
+                <Button Content="+" Classes="calcButton" Grid.Column="3" Click="Operator_Click" />
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

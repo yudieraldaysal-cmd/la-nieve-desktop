@@ -1,0 +1,16 @@
+bien, el programa se ejecuta correctamente. Vamos a modificarlo un poco. Agrega para la opcion de agregar categorias nuevas y de agragar fotos a los productos desde el almacenamiento local. En la seccion de ventas (pos) al realizer una venta actualiza los productos vendidos con la existencia en stock (es decir resta lo procesado en esa venta a lo existente en el almacenamiento). 
+
+Agrega una pequenya calculadora en la seccion de ventas. Agranda la Fuente y dale unos retoques a la interfaz para que se vea un poco mas estetico. Usa la imagen en el directorio (...) como icono del archive .exe
+
+extrae la fecha del dispositivo y separa ventas entre diarias y acumulado mensual, cada mes (dia 1 de cada mes) reinicia la venta mensual comenzando con saldo lo que ha quedado de ganancias acumuladas del mes anterior. Las ganancias se ven en la diferencia entre venta y compra de los productos. (Agregar aplicacion android para facilitar el registro de nuevas mercancias y sincronizarlo con el inventario real, puede ser con un QR, los datos pueden ser por transmission de datos via wi-fi offline)
+
+
+Implementar un Sistema de ofertas basada en el calculo de la formula de la ganancia (buscar formula en la web)
+
+Sistema para observear los objetos en stock para clientes 
+
+
+
+
+
+
